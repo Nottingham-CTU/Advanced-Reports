@@ -31,4 +31,4 @@ if ( ! in_array( $reportConfig['type'], AdvancedReports::PUBLIC_TYPES ) )
 // Set the variable to deactivate report access control, clear POST data and load the report.
 $disableAccessControl = true;
 $_POST = [];
-require $reportConfig['type'] . '_view.php';
+require_once $reportConfig['type'] . '_view.php';

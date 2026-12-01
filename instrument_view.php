@@ -38,6 +38,7 @@ if ( ! $disableAccessControl && ! $isApiRequest && ! $module->isReportAccessible
 
 
 // Define the FieldReference class used for generating editable fields.
+if ( ! class_exists( 'AdvancedReportsDev\\FieldReference' ) ) {
 class FieldReference
 {
 	private $record;
@@ -152,6 +153,7 @@ class FieldReference
 		return sha1( json_encode( [ $csrfToken, (string)$record, $fieldName, $event ?? '',
 		                            (int)($instance ?? 1) ] ) );
 	}
+}
 }
 FieldReference::$module = $module;
 FieldReference::$disableAccessControl = $disableAccessControl;

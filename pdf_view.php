@@ -77,6 +77,7 @@ $inputHTML = preg_split( '/(<\\?(?:end|loop|(?:if|setvar\\[([^\\[\\]]+)\\])' .
 //   This has to be done here, not using the module's parseLogic function, because that won't accept
 //   field names which are not valid REDCap field names (which can be the case here because the
 //   source report's column names are used).
+if ( ! function_exists( 'fieldReplace' ) ) {
 function fieldReplace( $input, $record, $forCalc, $module, $listVars )
 {
 	$fieldNames = array_map( function ( $i ) { return '[' . $i . ']'; },
@@ -93,7 +94,9 @@ function fieldReplace( $input, $record, $forCalc, $module, $listVars )
 	}
 	return str_replace( $fieldNames, $values, $input );
 }
+}
 // - Function to recursively process the input, parsing any loop/conditional instructions.
+if ( ! function_exists( 'parseParts' ) ) {
 function parseParts( &$input, $resultItem, $module, $listResults, &$listVars )
 {
 	$output = '';
@@ -187,6 +190,7 @@ function parseParts( &$input, $resultItem, $module, $listResults, &$listVars )
 		}
 	}
 	return $output;
+}
 }
 $inputHTML = parseParts( $inputHTML, $listResults[0] ?? [], $module, $listResults, $listVars );
 

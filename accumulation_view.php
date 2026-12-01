@@ -262,6 +262,7 @@ if ( $reportData['col_reverse'] )
 
 
 // Function to format output according to display format.
+if ( ! function_exists( 'formatForOutput' ) ) {
 function formatForOutput( $values, $format )
 {
 	if ( $format == 'diff' )
@@ -278,7 +279,7 @@ function formatForOutput( $values, $format )
 	}
 	return $values['val'];
 }
-
+}
 
 
 // Handle report download.

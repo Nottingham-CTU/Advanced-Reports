@@ -39,5 +39,5 @@ if ( $reportConfig['api_key'] == '' || ! isset( $_POST['api_key'] ) ||
 // Set the API access variable, clear POST data and load the report.
 $isApiRequest = true;
 $_POST = [];
-$apiResult = ( require $reportConfig['type'] . '_view.php' );
+$apiResult = ( require_once $reportConfig['type'] . '_view.php' );
 echo json_encode( $apiResult );
